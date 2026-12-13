@@ -25,6 +25,13 @@ const STANDARD_CLASSES = [
 ];
 const OTHER_CLASS = { name: "Other", color: "lightgrey", keywords: [] };
 
+// ---------------------------------------------------------------- EDIT 3: categories always counted in the volume
+// Revit categories listed here are ALWAYS added to the volume, whatever their material says
+// and whichever concrete rule is chosen. Every other category is counted only when it is concrete.
+// Use the Revit category name exactly as it appears in the info box, e.g. "Structural Columns".
+// To go back to "concrete only" for a category, delete its name from the list.
+const ALWAYS_COUNT_CATEGORIES = ["Structural Foundations", "Structural Columns"];
+
 // ---------------------------------------------------------------- shared application object
 const App = window.App = {
     config: CONFIG,
@@ -153,9 +160,21 @@ App.isElementShown = function (el) {
     if (st.category !== "ALL" && el.cls !== st.category) return false;
     return App.isLevelSelected(el.schedLevel) && App.isLevelInRange(el.schedLevel);
 };
+/** Is this element's category in the "always counted" list (EDIT 3)? */
+App.isAlwaysCounted = function (el) {
+    return ALWAYS_COUNT_CATEGORIES.includes(el.category);
+};
 /** Does this element count as concrete under the chosen rule? */
 App.isConcrete = function (el) {
     return App.state.concreteRule === "strict" ? el.concrete === 1 : el.concrete > 0;
+};
+
+/** Short text for the info box: is the volume counted, and why. */
+App.countedText = function (el) {
+    if (el.concrete > 0 && App.isConcrete(el)) return "Yes - " + App.meta.concreteBasis[el.concrete];
+    if (App.isAlwaysCounted(el)) return "Yes - category always counted";
+    if (el.concrete > 0) return "No - not under the Material only rule";
+    return "No - not concrete";
 };
 
 // ---------------------------------------------------------------- shared calculations
