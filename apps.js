@@ -7,7 +7,7 @@
 const CONFIG = {
     ionToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6ImIwdWROWW1EN2FhWEs1em4iLCJqdGkiOiJiMzE5MjQ2MC02OTkxLTRlOTctOTU2OS0wYTE3ZDQ2Y2E1YTQiLCJpZCI6MTg1MzUyLCJzdWIiOiJTaGFzaGFuay1JcHBhZ3VudGEiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiQWNjZXNzIHRva2VuIiwiaWF0IjoxNzk2OTEzMjg3fQ.ZAwUUkGZJwM517vEkCipBwTr9F6mYxuleXA5JVakno8",
     tilesetName: "Saadiyat",
-    assetId: 6246644,
+    assetId: 6253017,
     elementsUrl: "data/saadiyat-elements.json",   // element lookup built from Cesium ion
     scheduleUrl: "data/schedule.json",            // level schedule from NewSCD_TS.xlsx
     maximumScreenSpaceError: 16
@@ -167,6 +167,7 @@ App.isAlwaysCounted = function (el) {
 };
 /** Does this element count as concrete under the chosen rule? */
 App.isConcrete = function (el) {
+   if (App.isAlwaysCounted(el)) return true;
     return App.state.concreteRule === "strict" ? el.concrete === 1 : el.concrete > 0;
 };
 
