@@ -19,6 +19,7 @@ const STANDARD_CLASSES = [
     { name: "Floors and Slabs", color: "orange", keywords: ["floor", "slab"] },
     { name: "Columns", color: "cyan", keywords: ["column"] },
     { name: "Structural Framing", color: "blue", keywords: ["framing", "beam", "girder", "brace", "truss"] },
+   { name: "Foundations", color: "saddlebrown", keywords: ["foundation", "footing", "pile"] },
     { name: "Topography", color: "green", keywords: ["topo", "terrain"] },
     { name: "Stairs", color: "yellow", keywords: ["stair", "runs", "landing"] },
     { name: "Ramps", color: "magenta", keywords: ["ramp"] }
